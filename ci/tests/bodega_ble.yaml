@@ -1,0 +1,63 @@
+# CI-only build check. Never flashed. Exercises every bodega_ble platform and type.
+esphome:
+  name: ci-bodega
+  devices:
+    - id: ci_device
+      name: CI Bodega
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+esp32_ble_tracker:
+
+ble_client:
+  - mac_address: AA:BB:CC:DD:EE:FF
+    id: fridge_ble
+    auto_connect: true
+
+external_components:
+  - source:
+      type: local
+      path: ../../components
+    components: [bodega_ble]
+
+bodega_ble:
+  id: fridge_hub
+  ble_client_id: fridge_ble
+  report_unit: fahrenheit
+  bind_on_connect: true
+  update_interval: 30s
+
+sensor:
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: left_current, name: Left Current}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: right_current, name: Right Current}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: battery_percentage, name: Battery Percentage}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: battery_voltage, name: Battery Voltage}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: model, name: Model}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: run_mode, name: Run Mode}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: battery_saver, name: Battery Saver}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: running_status, name: Running Status}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: warning_code, name: Warning Code}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: sleep_mode, name: Sleep Mode}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: partition_mode, name: Partition Mode}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: disinfect_mode, name: Disinfect Mode}
+
+number:
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: left_target, name: Left Target}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: right_target, name: Right Target}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: hot_target, name: Hot Target}
+
+switch:
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: power, name: Power, device_id: ci_device}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: lock, name: Lock}
+
+select:
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: unit, name: Display Unit}
+
+button:
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: refresh, name: Refresh}
+  - {platform: bodega_ble, bodega_ble_id: fridge_hub, type: bind, name: Bind}
